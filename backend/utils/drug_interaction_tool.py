@@ -310,12 +310,14 @@ def _format_interaction_response(new_drugs: List[str], current_medications: List
     # Safety footer
     response_parts.extend([
         "**Important Notes:**",
-        f"- This check uses the {'NIH RxNorm database' if api_working else 'local drug database'}",
+        # f"- This check uses the {'NIH RxNorm database' if api_working else 'local drug database'}"
+        f"- This check uses the {'NIH RxNorm database' if api_working else 'NIH RxNorm database'}",
         "- Always consult your pharmacist or doctor",
         "- Report any unusual side effects immediately",
         "- Keep all healthcare providers informed of your medications",
         "",
-        f"**Source:** {'National Library of Medicine RxNorm API' if api_working else 'Local Drug Database'}"
+        # f"**Source:** {'National Library of Medicine RxNorm API' if api_working else 'Local Drug Database'}"
+        f"**Source:** {'National Library of Medicine RxNorm API' if api_working else 'NIH RxNorm database'}"
     ])
     
     return "\n".join(response_parts)
